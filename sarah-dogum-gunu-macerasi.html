@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarah’ın Doğum Günü Macerası</title>
+<style>
+:root{--bg:#070817;--pk:#ff2e93;--pu:#9b5cff;--bl:#2de2ff;--tx:#e9ebff;--mu:#8f95bd;--gl:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:radial-gradient(900px 600px at 15% 0%,#241356 0,transparent 60%),radial-gradient(800px 600px at 90% 100%,#3a0f4a 0,transparent 60%),var(--bg);color:var(--tx);font-family:"Segoe UI","Helvetica Neue",system-ui,sans-serif;overflow-x:hidden;transition:background .8s}
+body.party{background:radial-gradient(900px 600px at 15% 0%,#7a1fa8 0,transparent 60%),radial-gradient(800px 600px at 90% 100%,#d4205f 0,transparent 60%),#150a35}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);pointer-events:none;animation:grid 14s linear infinite}
+@keyframes grid{to{background-position:44px 44px}}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:fl 12s ease-in-out infinite alternate}
+.o1{width:300px;height:300px;background:var(--pu);top:8%;left:-80px}
+.o2{width:260px;height:260px;background:var(--pk);bottom:6%;right:-60px;animation-delay:-5s}
+@keyframes fl{to{transform:translate(60px,-50px) scale(1.2)}}
+#hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(7,8,23,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;letter-spacing:.1em;font-size:.78rem;white-space:nowrap}
+.pw{flex:1;height:6px;border-radius:9px;background:var(--gl);overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--pu),var(--pk),var(--bl));transition:width .6s}
+.ib{background:var(--gl);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:.95rem}
+#stage{min-height:calc(100vh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px 130px;position:relative;z-index:2}
+#stage.in>*{animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{width:min(660px,100%);padding:clamp(18px,4vw,32px);border-radius:22px;background:var(--gl);border:1px solid var(--bd);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+.tag{font:.72rem ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--bl);margin-bottom:10px}
+h2{margin:0 0 12px;font-size:clamp(1.3rem,4.5vw,1.8rem)}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.15;margin:12px 0;background:linear-gradient(90deg,var(--bl),var(--pk),#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{line-height:1.6;color:#cfd3f3;margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--mu);text-align:center;margin-top:10px}
+.btn{font:700 1rem inherit;letter-spacing:.06em;border:0;color:#fff;padding:14px 26px;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,var(--pk),var(--pu));box-shadow:0 8px 28px rgba(255,46,147,.35);transition:transform .2s;margin:10px 6px 0 0;animation:pl 2s infinite}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.ghost{background:var(--gl);border:1px solid var(--bl);color:var(--bl);box-shadow:0 0 24px rgba(45,226,255,.2)}
+@keyframes pl{50%{box-shadow:0 8px 40px rgba(255,46,147,.7)}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+.center{display:flex;justify-content:center}
+.gh{display:flex;justify-content:space-between;width:min(560px,100%);font:700 1.05rem ui-monospace,Consolas,monospace;color:var(--bl);margin-bottom:8px}
+#gc{border-radius:18px;border:1px solid var(--bd);background:linear-gradient(#0d1033,#1c0d3d);touch-action:none;max-width:100%;box-shadow:0 0 40px rgba(155,92,255,.25)}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(420px,100%)}
+.mc{aspect-ratio:1;font-size:clamp(1.6rem,7vw,2.2rem);border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer;transition:.2s}
+.mc.up{background:linear-gradient(135deg,var(--pu),var(--pk));transform:scale(1.05)}
+#sub{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:min(640px,94%);padding:12px 18px;border-radius:14px;background:rgba(7,8,23,.88);border:1px solid var(--bl);box-shadow:0 0 30px rgba(45,226,255,.25);text-align:center;font-size:1.05rem;line-height:1.45}
+.hide{display:none!important}
+.cake{width:170px;margin:0 auto;position:relative;padding-top:58px;cursor:pointer}
+.cake .l{border-radius:12px 12px 6px 6px;margin:0 auto}
+.l1{width:170px;height:50px;background:linear-gradient(#ff7ab8,#ff2e93)}
+.l2{width:130px;height:44px;background:linear-gradient(#9b5cff,#6d33d9);margin-bottom:-6px!important}
+.cn2{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;gap:22px;height:70px;align-items:flex-end;padding-bottom:44px}
+.cd{width:9px;height:30px;background:#fff;border-radius:3px;position:relative}
+.fm{position:absolute;left:-3px;top:-18px;width:15px;height:20px;border-radius:50%/60% 60% 40% 40%;background:radial-gradient(#fff,#ffd36b 50%,#ff7a2e);animation:fk .25s infinite alternate;box-shadow:0 0 18px #ffb347}
+.out .fm{display:none}
+@keyframes fk{to{transform:scale(1.15,.9) rotate(5deg)}}
+.fin{text-align:center}
+.big2{font-weight:800;color:#fff!important}
+.gc{margin:18px auto;padding:24px 16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,46,147,.22),rgba(155,92,255,.22),rgba(45,226,255,.18));border:1px solid rgba(255,255,255,.3);box-shadow:0 0 50px rgba(255,46,147,.25)}
+.gc small{letter-spacing:.15em;color:var(--bl);font-size:.7rem}
+.cp{margin:18px auto;padding:18px;border:2px dashed var(--pk);border-radius:16px;background:rgba(0,0,0,.3)}
+.cp h3{margin:0 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.chip{font:inherit;color:var(--tx);padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--bd);cursor:pointer}
+.chip:hover,.chip.on{border-color:var(--pk);background:rgba(255,46,147,.2)}
+.stamp{display:inline-block;padding:8px 14px;border:3px solid #5dffb0;color:#5dffb0;border-radius:8px;font-weight:800;transform:rotate(-4deg)}
+input{width:100%;font:1rem inherit;padding:12px;border-radius:12px;border:1px solid var(--bd);background:rgba(0,0,0,.4);color:var(--tx);margin-bottom:8px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;padding:12px 18px;border-radius:12px;background:#12142e;border:1px solid var(--pk);max-width:92%;text-align:center}
+.bl{position:fixed;bottom:-60px;font-size:2.6rem;animation:up 8s linear forwards;z-index:15;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(10deg)}}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*,body::before,.orb{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<header id="hud"><div class="logo">SARAH PROTOKOLÜ</div><div class="pw"><div id="bar"></div></div><button class="ib" id="rpl" aria-label="Tekrar dinle">🔁 Tekrar dinle</button><button class="ib" id="snd" aria-label="Sesi aç veya kapat">🔊</button></header>
+<main id="stage"></main>
+<div id="sub" class="hide"></div>
+<canvas id="cv"></canvas>
+<script>
+const $=s=>document.querySelector(s),st=$('#stage'),SS='speechSynthesis' in window;
+let run=0,tk=0,step=0,snd=true,lastL=[],V=null,AC,cf=[],cfOn=0;
+function pv(){V=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}
+if(SS){pv();speechSynthesis.onvoiceschanged=pv}
+
+/* ses efektleri (Web Audio) */
+function beep(f=440,d=.08,t='sine',v=.05,s=0){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+s;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d)}catch(e){}}
+const click=()=>beep(520,.07,'square',.03),good=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.14,'triangle',.06,i*.07)),bad=()=>{beep(160,.3,'sawtooth',.05);beep(110,.3,'sawtooth',.05,.1)};
+const HB=[[392,.75],[392,.25],[440,1],[392,1],[523.25,1],[493.88,2],[392,.75],[392,.25],[440,1],[392,1],[587.33,1],[523.25,2],[392,.75],[392,.25],[783.99,1],[659.25,1],[523.25,1],[493.88,1],[440,1],[698.46,.75],[698.46,.25],[659.25,1],[523.25,1],[587.33,1],[523.25,2]];
+function music(){let t=0;HB.forEach(([f,b])=>{beep(f,b*.42,'triangle',.07,t);beep(f/2,b*.42,'sine',.04,t);t+=b*.45})}
+
+/* seslendirme + altyazı */
+function sub(t){const e=$('#sub');e.textContent=t;e.classList.toggle('hide',!t)}
+function stopT(){tk++;if(SS)speechSynthesis.cancel();sub('')}
+function talk(L){lastL=L;const my=++tk;if(SS)speechSynthesis.cancel();let i=0;
+ (function n(){if(my!==tk||i>=L.length)return;const l=L[i++];sub(l[0]);let d=0,tm;const nx=()=>{if(d)return;d=1;clearTimeout(tm);setTimeout(n,250)};
+  if(snd&&SS){tm=setTimeout(nx,l[0].length*120+3500);const u=new SpeechSynthesisUtterance(l[0]);u.lang='tr-TR';if(V)u.voice=V;u.pitch=l[1]||1;u.rate=l[2]||1;u.onend=nx;u.onerror=nx;speechSynthesis.speak(u)}
+  else tm=setTimeout(nx,l[0].length*60+1500)})();}
+$('#snd').onclick=e=>{snd=!snd;e.currentTarget.textContent=snd?'🔊':'🔇';if(!snd&&SS)speechSynthesis.cancel();click()};
+$('#rpl').onclick=()=>{click();if(lastL.length)talk(lastL)};
+
+/* yardımcılar */
+function show(h){st.innerHTML=h;st.classList.remove('in');void st.offsetWidth;st.classList.add('in');scrollTo(0,0)}
+function prog(){$('#bar').style.width=Math.round(step/3*100)+'%'}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
+function dlg(tag,h,p,L,bt,fn){show('<div class="card"><div class="tag">'+tag+'</div><h2>'+h+'</h2><p>'+p+'</p><button class="btn" id="nx">'+bt+'</button></div>');$('#nx').onclick=()=>{click();stopT();fn()};talk(L)}
+
+/* metinler */
+const INTRO=[["Bağlantı kuruluyor... bip bop.",.6,.9],["Merhaba Sarah. Ben Protokol. Evrenin yapay zekâsıyım.",.8,.95],["Kötü haber: Dünya’nın parası, yemeği ve interneti aynı anda bozuldu.",1,1],["İyi haber: Seni seçtik. Çünkü diğer herkes mesajlarımızı görmedi.",1.25,1.05],["Üç görevin var. Hazırsan başlıyoruz!",1.1,1.05]];
+const AR=[{need:12,t:25,good:["🪙","🪙","💰"],bad:["💣"]},{need:14,t:25,good:["🍔","🍕","🍰"],bad:["🥦"]}];
+const MS=[
+{k:'PARA AVI',t:'💰 Para Avı',h:'Sepeti sürükle: 🪙 topla, 💣’lardan kaç. Hedef: 12 puan.',n:12,g:d=>arcade(AR[0],d),
+ l:[["Ekonomi çöktü! Gökten altın yağıyor.",1.1,1.05],["Paraları topla ama bombalara dikkat. Paralı bomba çok pahalı patlıyor.",1.3,1.1]],
+ w:[["Harika! Dünya ekonomisi toparlandı. Neden bozulduğunu hâlâ bilmiyoruz.",1.2,1.05]],f:[["Çok az topladın! Banka seni tanımıyor bile. Bir daha dene.",.85,.95]]},
+{k:'YEMEK YAĞMURU',t:'🍔 Yemek Yağmuru',h:'🍔🍕🍰 topla, 🥦’dan kaç. Hedef: 14 puan.',n:14,g:d=>arcade(AR[1],d),
+ l:[["Yemek yağmuru başladı! Hamburger, pizza, tatlı topla.",1.15,1.05],["Ama brokoliden kaç. Brokoli bugün çok agresif.",1.35,1.1]],
+ w:[["Muhteşem! Dünya yeniden doydu. Brokoliler özür diledi.",1.2,1.05]],f:[["Aç kaldık! Bir deneme daha, lütfen.",.85,.95]]},
+{k:'TEKNOLOJİ',t:'💻 Sistem Hafızası',h:'Kartlara dokun ve eşleşen cihazları bul. 6 çift var.',n:1,g:d=>memo(d),
+ l:[["Son görev! Sistemin hafızası silindi.",1,1],["Eşleşen cihazları bul. İnternet beklemeyi sevmez, hızlı ol.",1.2,1.1]],
+ w:[["Sistem onarıldı! Bu arada çok yetenekli oynadın.",1.2,1.05]],f:[["Bir daha dene!",.9,1]]}];
+const REV=[["Dur bir dakika... Sistem hatası!",.7,.9],["Sarah, aslında bütün bu operasyonun sebebi doğum gününü unutmamızdı!",1.25,.95]];
+const FIN=[["Zamanı geri alamadık ama sana özel bir oyun hazırladık.",1.1,.85],["İyi ki doğdun Sarah!",1.15,.9],["Bir gün değil, her gün kutlanmayı hak ediyorsun.",1.05,.85],["Seni çok seviyoruz!",1.1,.85]];
+
+/* akış */
+function boot(){run++;stopT();step=0;prog();document.body.classList.remove('party');cf=[];document.querySelectorAll('.bl').forEach(b=>b.remove());onkeydown=onkeyup=null;
+ show('<div class="center"><button class="btn ghost" id="b0">▮ SİSTEMİ BAŞLAT</button></div><p class="cap">🔊 Sesli bir oyun: sesi açık tut</p>');$('#b0').onclick=()=>{click();dlg('SİSTEM BAĞLANDI','Merhaba Sarah.','Dünyayı kurtarmak için sana ihtiyacımız var.',INTRO,'GÖREVE BAŞLA ▶',()=>mission(0))}}
+function mission(i){const M=MS[i];dlg('GÖREV '+(i+1)+'/3 · '+M.k,M.t,M.h,M.l,'BAŞLA ▶',function play(){M.g((s,x)=>{const ok=s>=M.n;if(ok){step++;prog();good()}else bad();
+ const nx=ok?(()=>{if(i<2)mission(i+1);else reveal()}):play;dlg(ok?'GÖREV TAMAM ✔':'OLMADI',M.t,x,ok?M.w:M.f,ok?'DEVAM ▶':'TEKRAR DENE ↻',nx)})})}
+
+/* mini oyun 1-2: düşen nesneler */
+function arcade(c,d){const my=++run;show('<div class="gh"><span>Puan <b id="gs">0</b>/'+c.need+'</span><span>⏱ <b id="gt">'+c.t+'</b></span></div><canvas id="gc"></canvas><p class="cap">Sürükle ya da ← → tuşlarını kullan</p>');
+ const cv=$('#gc'),x=cv.getContext('2d'),W=cv.width=Math.min(560,innerWidth-24),H=cv.height=Math.max(320,Math.min(480,innerHeight-260));
+ let px=W/2,it=[],sc=0,sp=0,sh=0,k={},t0=performance.now(),la=t0;
+ const mv=e=>{const r=cv.getBoundingClientRect();px=Math.max(28,Math.min(W-28,(e.clientX-r.left)*W/r.width))};
+ cv.onpointermove=mv;cv.onpointerdown=mv;onkeydown=e=>{k[e.key]=1};onkeyup=e=>{k[e.key]=0};
+ (function f(t){if(my!==run){onkeydown=onkeyup=null;return}
+  const dt=Math.min(.05,(t-la)/1e3);la=t;const el=(t-t0)/1e3,left=c.t-el;
+  if(k.ArrowLeft||k.a)px-=430*dt;if(k.ArrowRight||k.d)px+=430*dt;px=Math.max(28,Math.min(W-28,px));
+  sp-=dt;if(sp<=0){sp=.42;const b=Math.random()<.28,L=b?c.bad:c.good;it.push({x:28+Math.random()*(W-56),y:-30,v:150+Math.random()*110+el*5,e:L[Math.random()*L.length|0],b})}
+  it=it.filter(o=>{o.y+=o.v*dt;if(o.y>H-62&&o.y<H-6&&Math.abs(o.x-px)<44){if(o.b){sc=Math.max(0,sc-2);sh=.3;bad()}else{sc++;beep(700+sc*25,.07,'triangle',.05)}return false}return o.y<H+30});
+  sh=Math.max(0,sh-dt);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);if(sh>0)x.translate((Math.random()-.5)*10,(Math.random()-.5)*10);
+  x.textAlign='center';x.font='34px serif';it.forEach(o=>x.fillText(o.e,o.x,o.y));
+  x.font='46px serif';x.fillText('🧺',px,H-12);x.font='700 12px sans-serif';x.fillStyle='#ff2e93';x.fillText('Sarah',px,H-60);
+  $('#gs').textContent=sc;$('#gt').textContent=Math.max(0,Math.ceil(left));
+  if(left<=0){onkeydown=onkeyup=null;d(sc,'Skor: '+sc+' / hedef '+c.need);return}requestAnimationFrame(f)})(t0)}
+
+/* mini oyun 3: hafıza / eşleştirme */
+function memo(d){const my=++run,E=['💻','📱','🎧','🎮','⌚','📷'],D=[...E,...E].sort(()=>Math.random()-.5);let a=null,lk=0,m=0,t=0;
+ show('<div class="gh"><span>Eşleşme <b id="gs">0</b>/6</span><span>⏱ <b id="gt">0</b> sn</span></div><div class="mg" id="mg"></div><p class="cap">Kartlara dokun, eşleri bul</p>');
+ const iv=setInterval(()=>{if(my!==run)return clearInterval(iv);$('#gt').textContent=++t},1e3);
+ D.forEach(e=>{const b=document.createElement('button');b.className='mc';b.textContent='❓';b.onclick=()=>{if(lk||b.classList.contains('up'))return;b.classList.add('up');b.textContent=e;beep(600,.08,'triangle',.05);
+  if(!a){a=b;return}
+  if(a.textContent===e){m++;good();a=null;$('#gs').textContent=m;if(m===6){clearInterval(iv);setTimeout(()=>{if(my===run)d(1,'Süre: '+t+' sn')},600)}}
+  else{lk=1;const p=a;a=null;bad();setTimeout(()=>{p.classList.remove('up');p.textContent='❓';b.classList.remove('up');b.textContent='❓';lk=0},700)}};$('#mg').appendChild(b)})}
+
+/* final */
+function reveal(){dlg('SİSTEM HATASI','⚠ Bekle...','Sarah, aslında bütün bu operasyonun sebebi doğum gününü unutmamızdı!',REV,'SÜRPRİZİ AÇ 🎁',party)}
+function party(){const my=run;document.body.classList.add('party');good();music();
+ show('<div class="card fin"><div class="cake" id="cake"><div class="cn2"><div class="cd"><i class="fm"></i></div><div class="cd"><i class="fm"></i></div><div class="cd"><i class="fm"></i></div></div><div class="l l2"></div><div class="l l1"></div></div><p class="cap">Pastaya dokun, dilek tut.</p><div class="gc"><small>ARKADAŞLARINDAN DİJİTAL KART</small><h1>İYİ Kİ DOĞDUN SARAH! ❤️</h1><p class="big2">Zamanı geri alamadık ama sana özel bir oyun hazırladık.</p><p>Bir gün değil, her gün kutlanmayı hak ediyorsun.</p><p>Seni çok seviyoruz! ❤️</p></div><div class="cp"><h3>🎟️ HEDİYE KUPONU</h3><p>Birlikte yemek, kahve ya da senin seçeceğin bir etkinlik. Süre yok, bahane yok, hesap bizden.</p><div class="chips"><button class="chip" data-c="Birlikte yemek 🍽️">🍽️ Birlikte yemek</button><button class="chip" data-c="Birlikte kahve ☕">☕ Birlikte kahve</button><button class="chip" data-c="x">✨ Sarah’ın seçimi</button></div><input id="cc" class="hide" maxlength="40" placeholder="Planını yaz"><div id="cr"><button class="btn" id="rd">KUPONU KULLAN</button></div></div><button class="btn ghost" id="mu">🎵 Müziği tekrar çal</button><button class="btn" id="rp2">OYUNU BAŞTAN OYNA</button></div>');
+ confetti(200);setTimeout(()=>confetti(120),1500);setTimeout(()=>confetti(120),3200);balloons();
+ setTimeout(()=>{if(my===run&&document.body.classList.contains('party'))talk(FIN)},11500);
+ $('#cake').onclick=e=>{e.currentTarget.classList.add('out');toast('🎂 Dilek tutuldu. Şimdiden yola çıktı.');good();confetti(150)};
+ $('#mu').onclick=()=>{music()};$('#rp2').onclick=()=>{click();boot()};coupon()}
+function coupon(){let pk='';const ch=[...document.querySelectorAll('.chip')],cc=$('#cc');
+ ch.forEach(b=>b.onclick=()=>{click();ch.forEach(z=>z.classList.remove('on'));b.classList.add('on');pk=b.dataset.c;cc.classList.toggle('hide',pk!=='x')});
+ $('#rd').onclick=()=>{if(!pk){bad();toast('Önce bir seçenek seç, Sarah.');return}let t=pk;if(pk==='x'){t=cc.value.trim();if(!t){bad();toast('Planını yaz, her şey serbest!');return}}
+  good();confetti(140);$('#cr').innerHTML='<div class="stamp">KULLANILDI ✔</div><p style="margin-top:10px">Seçimin: <b></b>. Tarihi birlikte ayarlarız, kaçış yok!</p>';$('#cr').querySelector('b').textContent=t}}
+function balloons(){for(let i=0;i<16;i++)setTimeout(()=>{if(!document.body.classList.contains('party'))return;const b=document.createElement('div');b.className='bl';b.textContent='🎈';b.style.left=Math.random()*92+'vw';b.style.filter='hue-rotate('+Math.random()*360+'deg)';b.style.animationDuration=(6+Math.random()*4)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),11000)},i*500)}
+function confetti(n){const c=$('#cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;for(let i=0;i<n;i++)cf.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.5,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:6+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,h:Math.random()*360});
+ if(cfOn)return;cfOn=1;(function f(){x.clearRect(0,0,c.width,c.height);cf.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle='hsl('+p.h+',90%,60%)';x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});cf=cf.filter(p=>p.y<c.height+20);if(cf.length)requestAnimationFrame(f);else{cfOn=0;x.clearRect(0,0,c.width,c.height)}})()}
+boot();
+</script>
+</body>
+</html>
